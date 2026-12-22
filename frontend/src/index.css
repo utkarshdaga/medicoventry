@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ───────────────────────────────────────────────────────────
+   brand  = teal (UI accent: buttons, active nav, focus rings)
+   pmbi   = blue  (categorical slot 1 — PMBI / Jan Aushadhi)
+   pvt    = orange (categorical slot 2 — Private)
+   Charts use the same two hues so a category has one color everywhere. */
+@theme {
+  --font-sans: "Inter Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: var(--color-teal-50);
+  --color-brand-100: var(--color-teal-100);
+  --color-brand-200: var(--color-teal-200);
+  --color-brand-300: var(--color-teal-300);
+  --color-brand-400: var(--color-teal-400);
+  --color-brand-500: var(--color-teal-500);
+  --color-brand-600: var(--color-teal-600);
+  --color-brand-700: var(--color-teal-700);
+  --color-brand-800: var(--color-teal-800);
+  --color-brand-900: var(--color-teal-900);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Native controls (date pickers, selects) follow the app theme */
+.dark {
+  color-scheme: dark;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide number-input spinners — they get in the way at a billing counter */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.18) transparent;
+}
+.dark * {
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+
+@keyframes sheet-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-sheet-in { animation: sheet-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-fade-in { animation: fade-in 0.15s ease-out; }
+.animate-pop-in { animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ── Print: 3-inch / 80mm thermal printer ────────────────────────────────── */
+@media print {
+  .no-print,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  .bill-print-summary,
+  .bill-separator {
+    display: block !important;
+  }
+
+  html {
+    color-scheme: light !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 3mm 4mm;
+  }
+
+  .app-layout {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .main-content {
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .bill-preview-root {
+    min-height: unset !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .bill-print-area {
+    display: block !important;
+    padding: 0;
+    max-width: none !important;
+  }
+
+  .bill-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+
+  .bill-separator {
+    height: 0 !important;
+    border: none !important;
+    border-top: 1px dashed #555 !important;
+    margin: 8px 0 !important;
+  }
+
+  .bill-card {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 4px 0 !important;
+    min-width: unset !important;
+    flex: unset !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .bill-card * {
+    background: transparent !important;
+    color: black !important;
+    border-color: #aaa !important;
+  }
+
+  .bill-card table {
+    font-size: 10px !important;
+  }
+
+  .bill-card th,
+  .bill-card td {
+    padding: 2px 3px !important;
+  }
+
+  .bill-print-summary {
+    border-top: 1px dashed #555 !important;
+    margin-top: 10px !important;
+    padding-top: 6px !important;
+    font-size: 11px !important;
+    color: black !important;
+  }
+
+  .bill-print-summary .font-bold {
+    border-top: 1px solid #333 !important;
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+    font-size: 13px !important;
+  }
+}

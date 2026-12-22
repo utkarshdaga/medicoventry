@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+frontend/dist/
+frontend/dist-demo/
+dist-win/
+MedStore-Setup.exe
+
+# Shop data and secrets: never commit
+*.db
+*.db-wal
+*.db-shm
+backend/backups/
+backend/config/admin.json
+
+# Local tooling
+.claude/settings.local.json
+.vercel
+*.log
