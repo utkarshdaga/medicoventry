@@ -1,0 +1,1 @@
+import{r as e}from"./index-nHg904cG.js";import{t}from"./db-B1d9AWyJ.js";var n=e(((e,n)=>{var r=t();function i(){let e=r.prepare(`SELECT value FROM store_settings WHERE key = 'admin_password'`).get();return e?e.value:``}n.exports={getClearInventoryPassword:i}}));export{n as t};
