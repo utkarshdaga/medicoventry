@@ -111,8 +111,13 @@ A static build of the same app for anyone to try: no server, no real data.
 - Backend code must stay browser-safe for this to work: only use Node APIs through the shimmed modules; the demo
   plugin rewrites `process.env.MEDSTORE_DB`, `__dirname` and `Buffer.from(buffer)` in backend files. If you add a new
   route file, register it in `frontend/src/demo/engine.js` too. Run `npm run build:demo` after backend changes.
-- Hosting: Vercel, root directory `frontend/` (`frontend/vercel.json` sets the build command and output dir).
-- Git: `.gitignore` keeps `*.db`, `backend/backups/`, `backend/config/admin.json` and build output out of the repo.
+- Live at **https://utkarshdaga.github.io/medicoventry/** (GitHub Pages, `gh-pages` branch). To update it:
+  `cd frontend && npm run deploy:demo` (builds, then `scripts/deployDemo.js` publishes `dist-demo/`). Pushing `main`
+  does NOT redeploy. The demo build uses relative asset paths (`base: "./"`) so it works from a sub-folder.
+  `frontend/vercel.json` is kept in case it moves to Vercel later (root directory `frontend/`).
+- Git: repo https://github.com/utkarshdaga/medicoventry (public). `.gitignore` keeps `*.db`, `backend/backups/`,
+  `backend/config/admin.json` and build output out of the repo — never commit real shop data or the admin password.
+  Commits use the GitHub no-reply email (repo-local git config).
 
 ---
 

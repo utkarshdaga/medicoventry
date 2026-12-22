@@ -38,6 +38,8 @@ export default defineConfig(({ mode }) => {
   const demo = mode === "demo";
   return {
     plugins: [react(), demo && webDemo()].filter(Boolean),
+    // Relative asset paths so the demo works from any folder (GitHub Pages serves it at /medicoventry/).
+    base: demo ? "./" : "/",
     resolve: demo
       ? {
           alias: {
